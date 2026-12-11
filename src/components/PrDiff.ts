@@ -5,6 +5,8 @@ export const PrDiff = createDiffComponent({
       "#diffstat .color-fg-success",
       // 2025-10-24
       "*[data-component=PH_Navigation] .f6.text-bold.fgColor-success",
+      // 2026-10
+      "[data-component='PageHeader.Description'] .f6.text-bold.fgColor-success",
     ),
   getDeletionsElement: () =>
     querySelectorFirst(
@@ -12,6 +14,8 @@ export const PrDiff = createDiffComponent({
       "#diffstat .color-fg-danger",
       // 2025-10-24
       "*[data-component=PH_Navigation] .f6.text-bold.fgColor-danger",
+      // 2026-10
+      "[data-component='PageHeader.Description'] .f6.text-bold.fgColor-danger",
     ),
   addSpinnerToPage(spinner) {
     const deletions = this.getDeletionsElement();
