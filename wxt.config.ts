@@ -24,7 +24,6 @@ export default defineConfig({
     dotSources: true,
   },
   suppressWarnings: {
-    firefoxDataCollection: true,
     firefoxId: true,
   },
   manifest: ({ browser }) => {
@@ -39,7 +38,14 @@ export default defineConfig({
       permissions,
       browser_specific_settings:
         browser === "firefox"
-          ? { gecko: { id: "github-better-line-counts@local" } }
+          ? {
+              gecko: {
+                id: "github-better-line-counts@local",
+                data_collection_permissions: {
+                  required: ["authenticationInfo"],
+                },
+              },
+            }
           : undefined,
     };
   },
